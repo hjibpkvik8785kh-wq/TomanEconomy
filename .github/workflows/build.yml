@@ -1,0 +1,23 @@
+name: Build Toman Economy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Extract ZIP
+        run: unzip -o TomanEconomy-GitHub-Build.zip
+      - name: Build Mod
+        run: cd TomanEconomy && gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TomanEconomy-JAR
+          path: TomanEconomy/build/libs/*.jar
